@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.dev-db/
+.dev-mail/
+uploads/
+test-results/
+playwright-report/
+*.log
+python/.venv/
+python/data/
+__pycache__/
+.pytest_cache/
+python/.python/

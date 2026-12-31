@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/readex-pro';
+
+@theme {
+  --font-sans: 'Readex Pro Variable', Tahoma, sans-serif;
+  --color-primary: #0f766e;
+  --color-primary-deep: #0b5f59;
+  --color-turquoise: #2dd4bf;
+  --color-mint: #ecfdf5;
+  --color-ink: #164e4a;
+  --color-muted: #4b6b67;
+  --color-line: #cfe5dd;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdeceb;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fff4de;
+}
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 6px; }
+  .on-dark :focus-visible { outline-color: var(--color-turquoise); }
+  h1, h2, h3 { text-wrap: balance; }
+}
+@utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@keyframes pop { 40% { transform: scale(1.25); } }
+@utility animate-like { animation: pop 0.28s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@utility animate-rise { animation: rise 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
