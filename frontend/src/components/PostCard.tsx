@@ -24,7 +24,7 @@ export function Carousel({ images, eager }: { images: Image[]; eager?: boolean }
     <div className="group relative bg-mint">
       <div ref={strip} tabIndex={images.length > 1 ? 0 : undefined} role={images.length > 1 ? 'region' : undefined} aria-label={images.length > 1 ? t('post.image', { n: at + 1, total: images.length }) : undefined}
         onScroll={(e) => { const el = e.currentTarget; setAt(Math.round(Math.abs(el.scrollLeft) / el.clientWidth)); }} className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none">
-        {images.map((i, n) => <img key={n} src={img(i.url, 800)} srcSet={srcSet(i.url)} sizes="(min-width: 640px) 560px, 100vw" alt={i.alt} width={i.width} height={i.height} loading={eager && n === 0 ? 'eager' : 'lazy'} decoding="async" style={{ aspectRatio: ratio }} className="w-full shrink-0 snap-start object-contain" />)}
+        {images.map((i, n) => <img key={n} src={img(i.url, 800)} srcSet={srcSet(i.url)} sizes="(min-width: 1024px) 50vw, 100vw" alt={i.alt} width={i.width} height={i.height} loading={eager && n === 0 ? 'eager' : 'lazy'} decoding="async" style={{ aspectRatio: ratio }} className="w-full shrink-0 snap-start object-contain" />)}
       </div>
       {images.length > 1 && <>
         {at > 0 && <button type="button" aria-label={t('post.prevImage')} onClick={() => go(at - 1)} className="absolute start-2 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow"><ChevronLeft size={22} className="rtl:rotate-180" /></button>}

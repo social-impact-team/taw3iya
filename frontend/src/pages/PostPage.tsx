@@ -18,7 +18,7 @@ export function PostPage() {
   const { t } = useT();
   const { data, isLoading, error, refetch } = usePostQuery(slug, { refetchOnMountOrArgChange: 30 });
   useTitle(data?.title);
-  if (isLoading) return <div className="mx-auto max-w-[640px]"><PostSkeleton /></div>;
+  if (isLoading) return <div className="lg:w-3/5"><PostSkeleton /></div>;
   if ((error as { status?: number })?.status === 404) return <Empty page title={t('post.notFound')} text={t('post.notFoundHint')}><Link to="/" className={buttonClass()}>{t('notFound.home')}</Link></Empty>;
   if (!data) return <Failed error={error} retry={refetch} />;
   return <Detail key={data.id} post={data} />;
@@ -31,10 +31,11 @@ function Detail({ post }: { post: Post }) {
   const toComments = () => { box.current?.scrollIntoView({ behavior: 'smooth' }); box.current?.querySelector('textarea')?.focus({ preventScroll: true }); };
   useEffect(() => { if (hash === '#comments') box.current?.scrollIntoView(); }, [hash]);
   return (
-    <div className="mx-auto max-w-[640px] pb-10">
+    <div className="items-start gap-8 pb-10 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(20rem,2fr)]">
       <article ref={ref} className="border-line bg-white pb-5 sm:rounded-2xl sm:border">
         <PostHeader post={post} />
-        {post.images.length ? <Carousel images={post.images} eager /> : <div aria-hidden><TextPoster post={post} /></div>}
+        {/* On large screens the picture leaves room for the buttons and the title. */}
+        {post.images.length ? <div className="bg-mint lg:[&_img]:max-h-[calc(100dvh-17rem)]"><Carousel images={post.images} eager /></div> : <div aria-hidden className="lg:*:max-h-[calc(100dvh-17rem)] lg:*:w-full"><TextPoster post={post} /></div>}
         <PostActions post={post} source="post" onComment={toComments} />
         <div className="px-4 pt-1 sm:px-5" lang={post.lang} dir={post.lang === 'ar' ? 'rtl' : 'ltr'}>
           <h1 className="text-2xl font-bold leading-snug">{post.title}</h1>
@@ -43,7 +44,7 @@ function Detail({ post }: { post: Post }) {
         </div>
         {post.campaign && <p className="mt-5 px-4 text-sm sm:px-5">{t('post.campaign')} : <Link to={campaignPath(post.campaign)} className="font-medium text-primary underline underline-offset-4"><bdi>{post.campaign.title}</bdi></Link></p>}
       </article>
-      <div ref={box} id="comments" className="scroll-mt-20 px-4 pt-7 sm:px-0"><Comments post={post} /></div>
+      <div ref={box} id="comments" className="scroll-mt-20 px-4 pt-7 sm:px-0 lg:pt-2"><Comments post={post} /></div>
     </div>
   );
 }

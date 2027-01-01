@@ -16,7 +16,7 @@ import { CategoryIcon } from '@/lib/icons';
 
 export const campaignPath = (c: { slug: string }) => `/campaigns/${encodeURIComponent(c.slug)}`;
 export const categoryPath = (c: { slug: string }) => `/categories/${encodeURIComponent(c.slug)}`;
-const Column = ({ children }: { children: React.ReactNode }) => <div className="mx-auto w-full max-w-[560px]">{children}</div>;
+const Column = ({ children }: { children: React.ReactNode }) => <div className="w-full">{children}</div>;
 const Heading = ({ children, hint }: { children: React.ReactNode; hint?: string }) => <div className="px-4 pb-5 pt-6 sm:px-0 sm:pt-0"><h1 className="text-3xl font-bold leading-tight">{children}</h1>{hint && <p className="mt-1.5 max-w-prose text-muted">{hint}</p>}</div>;
 
 function Banner({ c, heading: H = 'h2' }: { c: Campaign; heading?: 'h1' | 'h2' }) {
@@ -75,7 +75,7 @@ export function Home() {
     <>
       {featured ? <><h1 className="sr-only">TAW3IYA</h1><Banner c={featured} /></> : <h1 className="px-4 pt-6 text-3xl font-bold sm:px-0 sm:pt-0">{t('tagline')}</h1>}
       <CategoryStrip />
-      <div className="flex justify-center gap-10"><div className="w-full max-w-[560px]"><h2 className="px-4 pb-3 text-xl font-semibold sm:px-0">{t('home.latest')}</h2><Feed args={{}} source="home" /></div><Rail /></div>
+      <div className="flex gap-10"><div className="min-w-0 flex-1"><h2 className="px-4 pb-3 text-xl font-semibold sm:px-0">{t('home.latest')}</h2><Feed args={{}} source="home" /></div><Rail /></div>
       <div className="px-4 pb-6 pt-4 xl:hidden"><Footer /></div>
     </>
   );
@@ -90,7 +90,7 @@ function Filters({ category }: { category?: boolean }) {
   const f = useFilters();
   const { data } = useCategoriesQuery();
   return (
-    <div className={cx('grid gap-3 px-4 pb-5 sm:px-0', category ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2')}>
+    <div className={cx('grid gap-3 px-4 pb-5 sm:px-0', category ? 'grid-cols-2 sm:max-w-3xl sm:grid-cols-3' : 'grid-cols-2 sm:max-w-xl')}>
       {category && <Select label={t('admin.posts.category')} className="max-sm:col-span-2" value={f.get('category')} onChange={(e) => f.set('category', e.target.value)}><option value="">{t('common.all')}</option>{data?.map((c) => <option key={c.id} value={c.slug}>{pick(c.name, lang)}</option>)}</Select>}
       <Select label={t('feed.sort')} value={f.get('sort')} onChange={(e) => f.set('sort', e.target.value)}><option value="">{t('feed.latest')}</option><option value="popular">{t('feed.popular')}</option></Select>
       <Select label={t('admin.posts.lang')} value={f.get('lang')} onChange={(e) => f.set('lang', e.target.value)}><option value="">{t('feed.anyLang')}</option><option value="ar">العربية</option><option value="fr">Français</option></Select>
@@ -132,7 +132,7 @@ export function Categories() {
     <>
       <Heading>{t('categories.title')}</Heading>
       {data && !data.length && <Empty title={t('categories.empty')} />}
-      <ul className="grid grid-cols-2 gap-3 px-4 pb-6 sm:px-0 md:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-3 px-4 pb-6 sm:grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] sm:gap-4 sm:px-0">
         {isLoading && Array.from({ length: 6 }, (_, i) => <li key={i}><Skeleton className="h-40" /></li>)}
         {data?.map((c: Category) => <li key={c.id}><Link to={categoryPath(c)} className="on-dark relative isolate flex h-40 flex-col justify-between overflow-hidden rounded-2xl p-4 text-white transition-transform hover:-translate-y-0.5" style={{ background: c.color }}>
           {c.image && <><img src={img(c.image.url, 600)} alt="" className="absolute inset-0 -z-10 size-full object-cover" /><span className="absolute inset-0 -z-10 bg-ink/65" /></>}

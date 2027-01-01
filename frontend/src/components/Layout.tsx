@@ -42,9 +42,9 @@ export function Layout() {
     <div className="min-h-dvh pb-16 lg:pb-0">
       <a href="#main" className="sr-only z-50 rounded-xl bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4">{t('skip')}</a>
       <header className="sticky top-0 z-30 border-b border-line bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+        <div className="flex h-16 items-center gap-3 px-4 lg:px-8">
           <Link to="/" aria-label="TAW3IYA"><Logo /></Link>
-          <SearchBox className="mx-auto hidden w-full max-w-md md:block" />
+          <SearchBox className="mx-auto hidden w-full max-w-xl md:block" />
           <div className="ms-auto flex items-center gap-1">
             <Link to="/search" aria-label={t('common.search')} className="flex size-11 items-center justify-center rounded-full hover:bg-mint md:hidden"><Search size={22} /></Link>
             <LangButton />
@@ -53,15 +53,15 @@ export function Layout() {
         </div>
         {offline && <p role="status" className="bg-warn-soft py-1.5 text-center text-sm text-warn">{t('common.offline')}</p>}
       </header>
-      <div className="mx-auto flex max-w-6xl">
-        <nav aria-label={t('nav.main')} className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-56 shrink-0 flex-col gap-1 px-3 py-6 lg:flex">
+      <div className="flex">
+        <nav aria-label={t('nav.main')} className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 flex-col gap-1 px-4 py-6 lg:flex">
           {links.map(([to, I, k]) => <NavLink key={to} to={to} end={to === '/'} className={side}><I size={23} aria-hidden />{t(`nav.${k}`)}</NavLink>)}
           <div className="mt-auto space-y-1">
             {me?.role === 'admin' && <NavLink to="/admin" className={side}><Settings2 size={23} aria-hidden />{t('nav.admin')}</NavLink>}
             {me && <button type="button" onClick={logout} className={cx(side({ isActive: false }), 'w-full')}><LogOut size={23} aria-hidden className="rtl:rotate-180" />{t('nav.logout')}</button>}
           </div>
         </nav>
-        <main id="main" ref={main} tabIndex={-1} className="min-w-0 flex-1 outline-none sm:px-4 sm:py-6"><Outlet /></main>
+        <main id="main" ref={main} tabIndex={-1} className="min-w-0 flex-1 outline-none sm:px-6 sm:py-6 lg:pe-8"><Outlet /></main>
       </div>
       <nav aria-label={t('nav.main')} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
         {links.filter(([, , k]) => k !== 'campaigns' && (me || k !== 'profile')).map(([to, I, k]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex min-h-15 min-w-0 flex-col items-center justify-center gap-0.5 text-xs', isActive ? 'font-semibold text-primary' : 'text-muted')}><I size={23} aria-hidden /><span className="max-w-full truncate px-0.5">{t(`nav.${k}`)}</span></NavLink>)}

@@ -48,7 +48,7 @@ function Shell() {
         <nav aria-label={t('nav.main')} className="flex-1 space-y-0.5 px-3 py-2">{links.map(([to, I, k]) => <NavLink key={k} to={`/admin/${to}`} end={!to} className={({ isActive }) => cx('flex min-h-11 items-center gap-3 rounded-xl px-3', isActive ? 'bg-turquoise font-semibold text-ink' : 'hover:bg-white/10')}><I size={20} aria-hidden />{t(`admin.nav.${k}`)}</NavLink>)}</nav>
         <div className="border-t border-white/20 p-3"><p className="truncate px-3 py-2 text-white/85"><bdi>{me?.displayName}</bdi></p><Link to="/" className="flex min-h-11 items-center rounded-xl px-3 hover:bg-white/10">{t('nav.site')}</Link><button type="button" onClick={logout} className="min-h-11 w-full rounded-xl px-3 text-start hover:bg-white/10">{t('nav.logout')}</button><LangButton className="w-full text-start hover:bg-white/10" /></div>
       </aside>
-      <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8"><div className="mx-auto max-w-6xl">
+      <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8"><div>
         <Routes>
           <Route index element={<Overview />} /><Route path="posts" element={<PostsAdmin />} /><Route path="posts/new" element={<PostEditor key="new" />} /><Route path="posts/:id" element={<PostEditor />} />
           <Route path="campaigns" element={<CampaignsAdmin />} /><Route path="categories" element={<CategoriesAdmin />} /><Route path="comments" element={<CommentsAdmin />} />
