@@ -79,7 +79,7 @@ Press **Ctrl+C** in the first terminal to stop.
 
 ## Authors
 
-- Toujani Mohamed Rayen
-- Yassmine Menjli
+- Toujani Mohamed Rayen ([@mohamedRayen10](https://github.com/mohamedRayen10))
+- Yassmine Menjli ([@yassmine147](https://github.com/yassmine147))
 
 © 2026 Toujani Mohamed Rayen and Yassmine Menjli. All rights reserved. See [LICENSE](LICENSE).
