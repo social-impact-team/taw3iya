@@ -8,6 +8,8 @@ A social awareness platform: one trusted publisher, an engaged community, and me
 
 You need [Node.js](https://nodejs.org) **24.24 or newer**. Check with `node --version`. Older 24.x versions crashed at random with the MongoDB driver on Windows during development.
 
+To download the project on a new computer: `git clone https://github.com/taw3iya-team/taw3iya.git`. Each developer keeps their own `.env`, which is never uploaded.
+
 1. In VS Code choose **File > Open Folder** and open this folder (the one that contains `frontend` and `backend`).
 2. Choose **Terminal > New Terminal** and run:
 
